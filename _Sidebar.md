@@ -1,1 +1,1 @@
-[Swagger API](https://dev.smartcommunitylab.it/smart-planner2/swagger-ui.html)
+[Swagger API](https://dev.smartcommunitylab.it/smart-planner2/swagger-ui.html, "target_blank")
