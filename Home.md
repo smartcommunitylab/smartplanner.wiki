@@ -7,6 +7,7 @@ SmartPlanner engine, an open source information system that provides multi-modal
 The idea with this section is to understand the different layers of SmartPlanner engine.
 
 [[images/layered-model.png]]
+Fig 1.
 
 ## 1. DATA LAYER
 
