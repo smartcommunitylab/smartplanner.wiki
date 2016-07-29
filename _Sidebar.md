@@ -1,2 +1,1 @@
 * <a href="https://dev.smartcommunitylab.it/smart-planner2/swagger-ui.html" target="_blank">Web service API</a>
-* [Web service API](https://dev.smartcommunitylab.it/smart-planner2/swagger-ui.html target="_blank")
