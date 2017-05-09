@@ -1,0 +1,2 @@
+In this page, we explain to the user the complexities involved in development, managment, and maintenance of GTFS dataset.
+In the context of SmartPlanner engine we have developed toolset to perform such complex task with the help of automated scripts. In the following section we have briefly explain such procedures with the help of tutorial
