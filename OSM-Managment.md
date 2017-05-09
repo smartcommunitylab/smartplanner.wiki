@@ -1,0 +1,1 @@
+OpenStreetMap data is a collection of geographically associated facts. a seamless worldwide basemap designed for routing purposes. It is open data, licensed under the Open Data Commons Open Database License (ODbL). In the following section we will explain a brief tutorial to edit osm data using JOSM Editor.
