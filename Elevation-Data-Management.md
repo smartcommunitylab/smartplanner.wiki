@@ -1,0 +1,1 @@
+In this page we explain the tutorial to add meta data to raster image for a region(trentino) using open source Quantum GIS tool.
