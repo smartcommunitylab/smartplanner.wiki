@@ -30,7 +30,7 @@ OpenStreetMap (OSM) is a worldwide street map, composed of network of street seg
 
 Elevation data reflects the slope of the ground. SmartPlanner engine can use elevation data in GeoTIFF elevation model (.tiff image file) and use it to help create bike routes with fewer hills.
 
-##2. ENGINE LAYER
+## 2. ENGINE LAYER
 
 The SmartPlanner engine not only integrates the features provided by OpenTripPlanner (shown Fig 2.1 with green border) but also the delta by building missing features in red. 
 
@@ -49,6 +49,6 @@ The features added in this process include
 [[images/2.png]]
 Fig 2.1
 
-##3. POLICY LAYER
+## 3. POLICY LAYER
 
 Smart Planner Policy layer allows configuration and enforcement of mobility policies to be taken in to consideration during planning for e.g. green policy, safety factors, time factors, preferred streets etc.
