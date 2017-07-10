@@ -1,5 +1,5 @@
 # Setup 
-In this guide, we explain the step by step procedure to setup 'SmartPlanner' engine.
+In this guide, we explain the step by step procedure to setup 'SmartPlannerEngine' engine.
 
 # 1. Setup OpenTripPlanner (OTP)
 OpenTripPlanner (OTP) is an open source multi-modal trip planner which runs on Linux, Mac, Windows, or potentially any platform with a Java virtual machine.
@@ -10,11 +10,17 @@ In order to build OTP locally from its source code, it is required to have the f
 - Git, a version control system
 - Java Development Kit (>=7)
 - Maven, a build and dependency management system
-		
-You will also need a reliable internet connection so Maven can fetch all of OTP's dependencies (the libraries it uses):
+
+### Environment varaible OTP_HOME
+Create a 'smartplanner-engine' directory and set environment variable OTP_HOME
 ```
-mkdir smartplanner
-cd smartplanner
+..\..\> mkdir smartplanner-engine
+(WINDOWS) set OTP_HOME  = <path to smartplanner-engine directory>
+(LINUX) export OTP_HOME = <path to smartplanner-engine directory>
+```
+Now in the later part of tutorial, you will see $OTP_HOME as reference to created directory. You will also need a reliable internet connection so Maven can fetch all of OTP's dependencies (the libraries it uses):
+```
+cd $OTP_HOME
 git clone -b sco-0.15.0 https://github.com/smartcommunitylab/OpenTripPlanner.git
 ```
 Then switch to the newly cloned OpenTripPlanner repository directory and start a build procedure. Please confirm that you are on the 'sco-0.15.0' branch:
@@ -44,17 +50,26 @@ One can skip step 1.1 and download the built otp.jar file from here:
 https://github.com/smartcommunitylab/OpenTripPlanner/releases/download/otp-0.15.0/otp.zip
 ```
 ## 1.3 Structure
-Create a <router>, lib directory for e.g. trentino, bilbao inside to the smartplanner directory as shown below:
+Create a <router>, lib directory for e.g. trentino, bilbao inside to the ${OTP_HOME} directory as shown below:
 ```	
-smartplanner
+${OTP_HOME}
  |- trentino
  `- lib
 ```	
-In case of source build, copy from 'target' directory 'otp-1.1.0-SNAPSHOT' file inside to the 'lib' folder and rename it as otp.jar.
-In case you have downloaded the pre-build jars, simply unzip the distribution file(otp.zip) and copy the extracted 'otp.jar' file inside to the 'lib' folder.
+In case of source build, copy from 'target' directory 'otp-1.1.0-SNAPSHOT' file inside to the '${OTP_HOME}/lib' folder and rename it as otp.jar.
+In case you have downloaded the pre-build jars, simply unzip the distribution file(otp.zip) and copy the extracted 'otp.jar' file inside to the '${OTP_HOME}/lib' folder.
 		
 ## 1.3 Build Routing Graph
-		
+
+Graph.obj is graphical representation of network of paths and given the input constraints invoke routing algorithm to find the best path. The trip planner uses data from many sources: transit data from GTFS, street data from OpenStreetMap or shapefiles, and elevation data from the National Elevation Dataset or Geographical model. Each data source has its own configuration options.
+
+For each router, it is required to provide the graph.obj file on router root for e.g. ${OTP_HOME}/<router>
+```
+smartplanner-engine
+ |- trentino
+ `- lib
+```		
+
 ### 1.3.1 Data sources
 First you'll need GTFS data to build a transit network. Transport agencies throughout the world provide GTFS schedules to the public. GTFS data exchange is an archive of feeds, Google maintains a list of some public feeds and this site also provides an extensive catalog. You'll usually want to fetch the data directly from transit operators or agencies to be sure you have the most up-to-date version. If you know of a feed you want to work with, download it and put it inside to the <router> directory created in previous step. The file's name must end in .zip for OTP to detect it.
 
@@ -71,7 +86,7 @@ Each router within that instance is configured using two other JSON files placed
 		
 #### 1.3.2.1 Graph build configuration
 		
-Create build.config file inside to the <router> folder. The OTP during the graph building phase reads this configuration file to ovveride default router build configuration.
+Create build.config file inside to the ${OTP_HOME}/<router> folder. The OTP during the graph building phase reads this configuration file to ovveride default router build configuration.
 ```		
 {
  transit:true,
@@ -90,7 +105,7 @@ subwayAccessTime: the boarding locations for some modes of transport such as sub
 stationTransfers : allows tranferring within stations. During the graph build, OTP create preferential connections between each pair of stops in the same station to favor in-station transfers:
 				
 #### 1.3.2.2 Runtime routing configuration
-This section covers all options that can be set for each router using the router-config.json file. These options can be applied by the OTP server without rebuilding the graph. Create router.config file inside to the <router> folder. The OTP during the launch phase read this configuration file to override default routing configuration.
+This section covers all options that can be set for each router using the router-config.json file. These options can be applied by the OTP server without rebuilding the graph. Create router.config file inside to the ${OTP_HOME}/<router> folder. The OTP during the launch phase read this configuration file to override default routing configuration.
 ```		
 {
  routingDefaults: {
@@ -102,7 +117,7 @@ Note:
 transitIndex: enables 'Transit Index' RESTful API that provides information derived from the input GTFS feed(s). Examples include routes serving a particular stop, upcoming vehicles at a particular stop, upcoming stops on a given trip, etc. This API is complemented with additional operations at the level of smartplanner engine as explained in section below.
 		
 ## 1.3.2. Build Graph.
-Start the graph build process:
+Start the graph build process by running from ${OTP_HOME} directory::
 ```
 java -Xmx2G -Duser.timezone=Europe/Rome -jar lib/otp.jar --basePath . --build <router>
 ```
@@ -111,11 +126,17 @@ Note: replace <router> with the one in your routing context for e.g. trentino, b
 It will take sometime to build the routing graph.
 		
 ## 1.4 Start OTP
-Start the OTP instance:
+Copy the following command and create script files for LINUX(start-otp.sh) and WINDOWS(start-otp.bat) respectively inside to '$OTP_HOME/bin' directory.
 ```		
-java -Duser.timezone=Europe/Rome -jar otp.jar --basePath . --graphs . --port 7575 --securePort 8585 --server --router <router>
+java -Duser.timezone=Europe/Rome -jar lib/otp.jar --basePath . --graphs . --port 7575 --securePort 8585 --server --router <router>
 ```
-Note: replace <router> with with the one in your routing context.
+Note: replace <router> with the one in your routing context.
+
+Start the OTP instance by running from root of ${OTP_HOME} directory:
+```
+..\smartplaner-engine>sh start-otp.sh (LINUX)
+..\smartplaner-engine>start-otp.bat (WINDOWS)
+```
 you'll see a Grizzly server running message. At this point you can open in a web browser
 ```
 http://localhost:7575/
@@ -124,12 +145,159 @@ You should be presented with a web client that will interact with your local Ope
 
 [[images/web.png]]
 
-			
+(OPTIONAL) Copy the following set of commands and create script files for LINUX(start-otp.sh) and WINDOWS(start-otp.bat) respectively inside to '$OTP_HOME/bin' directory.
+Please make sure that 'ROUTERS' variable is updated as per one's routing context.			
 
 # 2 Setup SmartPlanner
 ## 2.1 Building from Source.
+In order to build SmartPlanner engine locally from its source code, it is required to have the following software/tools/framework.
+ 
+- Git, a version control system
+- Java Development Kit (>=7)
+- Maven, a build and dependency management system
+		
+Switch to ${OTP_HOME} directory created in the earlier section and clone the project sources:
+```
+https://github.com/smartcommunitylab/smartplanner.git
+```
+Then switch to the newly cloned SmartPlanner engine repository which consist of two sub projects
+```
+05/07/2017  11:28    <DIR>          smartplanner
+04/05/2017  10:33    <DIR>          smartplanner-beans
+```
+Build smartplanner-beans project:
+cd smartplanner-beans
+mvn clean package
+
+Build smartplanner project:
+```
+cd smartplanner
+mvn clean package
+```				
+Maven should then be able to download all the libraries and other dependencies necessary to compile smartplanner engine. If all goes well you should see a success message like the following:
+```
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 42.164s
+[INFO] Finished at: Tue Jun 18 19:35:48 CET 2017
+[INFO] Final Memory: 88M/695M
+[INFO] ------------------------------------------------------------------------
+```
+This build process should produce a JAR file called smart-planner in the target/ directory.
+
 ## 2.2 Pre-built JARs.
+One can skip step 2.1 and download the built smartplanner engine jar files from here:
+```
+https://github.com/smartcommunitylab/smartplanner/releases/download/binary/smart-planner.jar
+https://github.com/smartcommunitylab/smartplanner/releases/download/binary/dependency-jars.zip
+```
+Copy the smart-planner.jar file inside to '${OTP_HOME}/lib' folder. Unzip the dependenpy-jars.zip inside to the '${OTP_HOME}/lib' folder.
+In case of source build, copy from 'target' directory 'smart-planner.jar' file and the 'dependency-jar' directory inside to the '${OTP_HOME}/lib'.
+
+Now the folder structure should look like the following
+```	
+smartplanner-engine
+ |- trentino
+ |	|- Graph.obj
+ |	|- *osmfiles*
+ |  |- gtfs.zip
+ |  |- router-config.json
+ |  `- build-config.json
+ `- lib
+	|-otp.jar
+	|-dependency-jar\*.jar
+	`-smar-planner.jar
+```
+
 ## 2.3 Configuration.
+
+### 2.2.1 YAML Configuration.
+
+Create a config folder inside $OTP_HOME/<router> and then create a YAML configuration file inside it as show below:
+```
+otpEndpoint: http://127.0.0.1:7575/otp/routers/
+
+router: trentino
+
+googleAPINearBySearch: https://maps.googleapis.com/maps/api/place/nearbysearch/json
+
+googleAPIKey: <YOUR_GOOGLE_API_KEY>
+
+publicTransport:
+  trentoUrban:
+     agencyId: 12
+     type: bus
+  roveretoUrban:
+    agencyId: 16
+    type: bus
+  extraUrban:
+    agencyId: 17
+    type: bus
+```
+
+Note:
+
+otpEndpoint: check that router configuration is aligned with already started instance of otp.
+```
+otpEndpoint: http://127.0.0.1:7575/otp/routers/
+```
+router: make sure router name matches with the started instance $OTP_HOME/<router>.
+  	 
+GoogleAPIKey: create google API Key for Google Map API, following the instructions provided here
+```
+https://maps.googleapis.com/maps/api/place/nearbysearch/json
+```
+replace the value of property key 'googleAPIKey'.
+```
+PublicTransport: list all the transport agenices using in the creation of graph. Open the agency.txt files in the zip file and create an entry per agency specifying agencyName as key (trentoUrban)
+and agencyId and type of transit as properties.
+
+
+### 2.2.2 GTFS files.
+GTFS configuration is distributed at agency level. For each agency it is required to provide following files.
+The gtfs zip files mut be present inside $OTP_HOME/<router>/gtfs folder. At build/run time the the gtfs files are extranced inside 'schedule' folder and will
+be manipulated at build/run time.
+
 ## 2.4 Launch
 
+Copy the following set of commands and create script files for LINUX(start-smartplanner.sh) and WINDOWS(start-smartplanner.bat) respectively inside to '$OTP_HOME/bin' directory. Please make sure that 'ROUTERS' variable is updated as per one's routing context.
+
+```
+WINDOWS
+-------
+@echo OFF
+set OTP_HOME=%CD%
+set ROUTERS=trentino
+echo OTP_HOME is %OTP_HOME%
+echo "Starting Smart Planner distributed instance."
+cd %OTP_HOME%
+java -Dinitialize=true -Dserver.port=7676 -Dserver.contextPath=/smart-planner -jar lib/smart-planner.jar
+
+LINUX
+-----
+#!/usr/bin/env bash
+export OTP_HOME=$PWD
+export ROUTERS=trentino
+echo OTP_HOME is $OTP_HOME
+echo "Starting Smart Planner distributed instance."
+cd $OTP_HOME
+screen -d -m -SL smartplanner-dist java -Xmx1G -Dinitialize=true -Dserver.port=5055 -Dserver.contextPath=/smart-planner -jar lib/smart-planner.jar
+```
+
+Launch the script for your operating system from $OTP_HOME folder:
+```
+..\smartplaner-engine>sh bin\start-smartplanner.sh (LINUX)
+..\smartplaner-engine>sh bin\start-smartplanner.bat (WINDOWS)
+```
+
 # 3 Swagger API
+
+The SmartPlannerEngine exposes Swagger API interface which is accessible from here:
+```
+http://localhost:7676/smart-planner/swagger-ui.html
+```
+The swagger api console list APIs for different areas/apects of mobility. The instructions to configure different aspects of mobility are provided in the corresponding sections.
+At the moment, you can invoke APIs for planning and transit aspects.
+- transit-ctrl
+- planner-ctrl
