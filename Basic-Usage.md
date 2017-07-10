@@ -110,7 +110,7 @@ Note: replace <router> with the one in your routing context for e.g. trentino, b
 		
 It will take sometime to build the routing graph.
 		
-## 1.4 Start up OTP
+## 1.4 Start OTP
 Start the OTP instance:
 ```		
 java -Duser.timezone=Europe/Rome -jar otp.jar --basePath . --graphs . --port 7575 --securePort 8585 --server --router <router>
