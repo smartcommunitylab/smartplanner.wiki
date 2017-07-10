@@ -298,6 +298,5 @@ The SmartPlannerEngine exposes Swagger API interface which is accessible from he
 http://localhost:7676/smart-planner/swagger-ui.html
 ```
 The swagger api console list APIs for different areas/apects of mobility. The instructions to configure different aspects of mobility are provided in the corresponding sections.
-At the moment, you can invoke APIs for planning and transit aspects.
-- transit-ctrl
-- planner-ctrl
+[[images/swagger-console.png]]
+At the moment, you can invoke APIs for planning and transit aspects as shown above.
