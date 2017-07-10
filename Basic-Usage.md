@@ -5,7 +5,7 @@ In this guide, we explain the step by step procedure to setup 'SmartPlannerEngin
 OpenTripPlanner (OTP) is an open source multi-modal trip planner which runs on Linux, Mac, Windows, or potentially any platform with a Java virtual machine.
    
 ## 1.1 Building from Source
-In order to build OTP locally from its source code, it is required to have the following software/tools/framework.
+In order to build OTP locally from its source code, it is required to install the following software/tools/framework.
  
 - Git, a version control system
 - Java Development Kit (>=7)
@@ -18,12 +18,12 @@ Create a 'smartplanner-engine' directory and set environment variable OTP_HOME
 (WINDOWS) set OTP_HOME  = <path to smartplanner-engine directory>
 (LINUX) export OTP_HOME = <path to smartplanner-engine directory>
 ```
-Now in the later part of tutorial, you will see $OTP_HOME as reference to created directory. You will also need a reliable internet connection so Maven can fetch all of OTP's dependencies (the libraries it uses):
+In the later part of tutorial, $OTP_HOME is used as reference. One requires a reliable internet connection so that Maven can fetch all of OTP's dependencies (the libraries it uses):
 ```
 cd $OTP_HOME
 git clone -b sco-0.15.0 https://github.com/smartcommunitylab/OpenTripPlanner.git
 ```
-Then switch to the newly cloned OpenTripPlanner repository directory and start a build procedure. Please confirm that you are on the 'sco-0.15.0' branch:
+Then switch to the cloned 'OpenTripPlanner' repository directory and start build procedure. Please confirm that you are on the 'sco-0.15.0' branch:
 ```
 cd OpenTripPlanner 
 git status
@@ -42,47 +42,51 @@ Maven should then be able to download all the libraries and other dependencies n
 [INFO] Final Memory: 88M/695M
 [INFO] ------------------------------------------------------------------------
 ```
-This build process should produce a JAR file called otp-1.1.0-SNAPSHOT in the target/ directory which contains all the compiled OTP classes and their dependencies (the external libraries they use). 
+This build process should produce a JAR file 'otp-1.1.0-SNAPSHOT' in the target/ directory which contains all the compiled OTP classes and their dependencies (the external libraries they use). 
 		
 ##  1.2 Pre-built JARs
-One can skip step 1.1 and download the built otp.jar file from here:
+One can skip step 1.1 and directly download the binary otp.jar file from here:
 ```
 https://github.com/smartcommunitylab/OpenTripPlanner/releases/download/otp-0.15.0/otp.zip
 ```
 ## 1.3 Structure
-Create a <router>, lib directory for e.g. trentino, bilbao inside to the ${OTP_HOME} directory as shown below:
+Create <router> directory inside to the ${OTP_HOME}. Create 'lib' directory inside to the ${OTP_HOME}. The directory structure should become like the following:
 ```	
 ${OTP_HOME}
  |- trentino
  `- lib
 ```	
 In case of source build, copy from 'target' directory 'otp-1.1.0-SNAPSHOT' file inside to the '${OTP_HOME}/lib' folder and rename it as otp.jar.
-In case you have downloaded the pre-build jars, simply unzip the distribution file(otp.zip) and copy the extracted 'otp.jar' file inside to the '${OTP_HOME}/lib' folder.
+In case one has downloaded the pre-build jars, simply unzip the distribution file(otp.zip) and copy the extracted 'otp.jar' file inside to the '${OTP_HOME}/lib' folder.
 		
 ## 1.3 Build Routing Graph
 
-Graph.obj is graphical representation of network of paths and given the input constraints invoke routing algorithm to find the best path. The trip planner uses data from many sources: transit data from GTFS, street data from OpenStreetMap or shapefiles, and elevation data from the National Elevation Dataset or Geographical model. Each data source has its own configuration options.
+Routing graph is a graphical representation of network of paths and given the input constraints invoke routing algorithm to find the best path. The OTP uses data from many sources:
+- transit data from GTFS
+- street data from OpenStreetMap or shapefiles
+- elevation data from the National Elevation Dataset or Geographical model. **(Optional)**
 
-For each router, it is required to provide the graph.obj file on router root for e.g. ${OTP_HOME}/<router>
+Each data source has its own configuration options.
+
+For each router, it is required to provide the routing graph (Graph.obj) file inside router folder for e.g. ${OTP_HOME}/<router> as shown below
 ```
 smartplanner-engine
  |- trentino
+ |  `-Graph.obj
  `- lib
 ```		
 
 ### 1.3.1 Data sources
-First you'll need GTFS data to build a transit network. Transport agencies throughout the world provide GTFS schedules to the public. GTFS data exchange is an archive of feeds, Google maintains a list of some public feeds and this site also provides an extensive catalog. You'll usually want to fetch the data directly from transit operators or agencies to be sure you have the most up-to-date version. If you know of a feed you want to work with, download it and put it inside to the <router> directory created in previous step. The file's name must end in .zip for OTP to detect it.
+First you'll need GTFS data to build a transit network. Transport agencies throughout the world provide GTFS schedules to the public. Copy the GTFS files of your region inside to the $OTP_HOME/<router> directory. The file's name must end in .zip for OTP to detect it.
 
-Please validate the GTFS file to make sure it meets all the requirements of GTFS specification using the feed validator tool.
+**(Important)** Please validate the GTFS file to make sure it meets all the requirements of GTFS specification using the feed validator tool.
 ```
 https://github.com/google/transitfeed/wiki/FeedValidator
 ```
-You'll also need OpenStreetMap data to build a road network for walking, cycling, and driving. OpenStreetMap is a global database that rivals or surpasses the quality of commercial maps in many locations. Several services extract smaller geographic regions from this database. A collection of continually updated Metro Extracts for urban areas around the world was originally compiled by Michal Migurski and now maintained by Mapzen. Geofabrik provides extracts for larger areas like countries or states, from which you can prepare your own smaller bounding-box extracts using Osmosis or osmconvert. OSM data can be delivered as XML or in the more compact binary PBF format. OpenTripPlanner can consume both, but we always work with PBF since it's smaller and faster.
-
-Download OSM PBF data for the same geographic region as your GTFS feed and put it inside the <router> folder along with GTFS.
+You'll also need OpenStreetMap data to build a road network for walking, cycling, and driving. Download OSM PBF data for the same geographic region as your GTFS feed and put it inside the <router> folder along with GTFS. The data can be in .osm or .pbf format.
 		
 ### 1.3.2 Configuration
-Each router within that instance is configured using two other JSON files placed alongside the input files (OSM, GTFS, elevation data etc.) in the router's directory. These router-level config files are named build-config.json and router-config.json. Each configuration option within each of these files is optional, as are all three of the files themselves. If any option or an entire file is missing, reasonable defaults will be applied.
+Each router within that instance is configured using two other JSON files placed alongside the input files (OSM, GTFS etc.) in the router's directory. These router-level config files are named build-config.json and router-config.json. Each configuration option within each of these files is optional. If any option or an entire file is missing, reasonable defaults will be applied.
 		
 #### 1.3.2.1 Graph build configuration
 		
@@ -100,9 +104,10 @@ Create build.config file inside to the ${OTP_HOME}/<router> folder. The OTP duri
  fetchElevationUS:false
 }
 ```
-Note: 
-subwayAccessTime: the boarding locations for some modes of transport such as subways can be slow to reach from the street. When planning a trip, we need to allow additional time to reach these locations to properly inform the passenger. For example, this helps avoid suggesting short bus rides between two subway rides as a way to improve travel time. You can specify how long it takes to reach a subway platform. One such property is configured using 'subwayAccessTime' as shown in above snippet.
-stationTransfers : allows tranferring within stations. During the graph build, OTP create preferential connections between each pair of stops in the same station to favor in-station transfers:
+### Note: 
+**subwayAccessTime**: the boarding locations for some modes of transport such as subways can be slow to reach from the street. When planning a trip, we need to allow additional time to reach these locations to properly inform the passenger. For example, this helps avoid suggesting short bus rides between two subway rides as a way to improve travel time. You can specify how long it takes to reach a subway platform. One such property is configured using 'subwayAccessTime' as shown in above snippet.
+
+**stationTransfers**: allows tranferring within stations. During the graph build, OTP create preferential connections between each pair of stops in the same station to favor in-station transfers:
 				
 #### 1.3.2.2 Runtime routing configuration
 This section covers all options that can be set for each router using the router-config.json file. These options can be applied by the OTP server without rebuilding the graph. Create router.config file inside to the ${OTP_HOME}/<router> folder. The OTP during the launch phase read this configuration file to override default routing configuration.
@@ -113,24 +118,24 @@ This section covers all options that can be set for each router using the router
  }
 }
 ```		
-Note: 
-transitIndex: enables 'Transit Index' RESTful API that provides information derived from the input GTFS feed(s). Examples include routes serving a particular stop, upcoming vehicles at a particular stop, upcoming stops on a given trip, etc. This API is complemented with additional operations at the level of smartplanner engine as explained in section below.
+### Note: 
+**transitIndex**: enables 'Transit Index' RESTful API that provides information derived from the input GTFS feed(s). Examples include routes serving a particular stop, upcoming vehicles at a particular stop, upcoming stops on a given trip, etc. This API is complemented with additional operations at the level of smartplanner engine.
 		
 ## 1.3.2. Build Graph.
-Start the graph build process by running from ${OTP_HOME} directory::
+Start the graph build process by running from ${OTP_HOME} directory:
 ```
 java -Xmx2G -Duser.timezone=Europe/Rome -jar lib/otp.jar --basePath . --build <router>
 ```
 Note: replace <router> with the one in your routing context for e.g. trentino, bilbao etc. GTFS and OSM data sets are often very large, and OTP is relatively memory-hungry. You will need at least 1GB of memory, and several gigabytes for larger inputs. One can tune the -Xmx parameter as per the context. In case of large data extracts it can be set to 4G.
 		
-It will take sometime to build the routing graph.
+**Note**: It will take sometime to build the routing graph (Graph.obj).
 		
 ## 1.4 Start OTP
 Copy the following command and create script files for LINUX(start-otp.sh) and WINDOWS(start-otp.bat) respectively inside to '$OTP_HOME/bin' directory.
 ```		
 java -Duser.timezone=Europe/Rome -jar lib/otp.jar --basePath . --graphs . --port 7575 --securePort 8585 --server --router <router>
 ```
-Note: replace <router> with the one in your routing context.
+**Note**: replace <router> with the one in your routing context.
 
 Start the OTP instance by running from root of ${OTP_HOME} directory:
 ```
@@ -145,17 +150,8 @@ You should be presented with a web client that will interact with your local Ope
 
 [[images/web.png]]
 
-(OPTIONAL) Copy the following set of commands and create script files for LINUX(start-otp.sh) and WINDOWS(start-otp.bat) respectively inside to '$OTP_HOME/bin' directory.
-Please make sure that 'ROUTERS' variable is updated as per one's routing context.			
-
 # 2 Setup SmartPlanner
 ## 2.1 Building from Source.
-In order to build SmartPlanner engine locally from its source code, it is required to have the following software/tools/framework.
- 
-- Git, a version control system
-- Java Development Kit (>=7)
-- Maven, a build and dependency management system
-		
 Switch to ${OTP_HOME} directory created in the earlier section and clone the project sources:
 ```
 https://github.com/smartcommunitylab/smartplanner.git
@@ -166,9 +162,10 @@ Then switch to the newly cloned SmartPlanner engine repository which consist of 
 04/05/2017  10:33    <DIR>          smartplanner-beans
 ```
 Build smartplanner-beans project:
+```
 cd smartplanner-beans
 mvn clean package
-
+```
 Build smartplanner project:
 ```
 cd smartplanner
@@ -184,10 +181,10 @@ Maven should then be able to download all the libraries and other dependencies n
 [INFO] Final Memory: 88M/695M
 [INFO] ------------------------------------------------------------------------
 ```
-This build process should produce a JAR file called smart-planner in the target/ directory.
+This build process should produce a JAR file 'smart-planner.jar' in the 'target/' directory.
 
 ## 2.2 Pre-built JARs.
-One can skip step 2.1 and download the built smartplanner engine jar files from here:
+One can skip step 2.1 and download the binary smartplanner engine jar files from here:
 ```
 https://github.com/smartcommunitylab/smartplanner/releases/download/binary/smart-planner.jar
 https://github.com/smartcommunitylab/smartplanner/releases/download/binary/dependency-jars.zip
@@ -201,13 +198,13 @@ smartplanner-engine
  |- trentino
  |	|- Graph.obj
  |	|- *osmfiles*
- |  |- gtfs.zip
- |  |- router-config.json
- |  `- build-config.json
+ |      |- gtfs.zip
+ |      |- router-config.json
+ |      `- build-config.json
  `- lib
 	|-otp.jar
-	|-dependency-jar\*.jar
-	`-smar-planner.jar
+	|-dependency-jar\
+	`-smart-planner.jar
 ```
 
 ## 2.3 Configuration.
