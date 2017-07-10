@@ -211,7 +211,7 @@ smartplanner-engine
 
 ### 2.2.1 YAML Configuration.
 
-Create a config folder inside $OTP_HOME/<router> and then create a YAML configuration file inside it as show below:
+Create a config folder inside $OTP_HOME/router and then create a YAML configuration file inside it as show below:
 ```
 otpEndpoint: http://127.0.0.1:7575/otp/routers/
 
@@ -233,32 +233,30 @@ publicTransport:
     type: bus
 ```
 
-Note:
+### Note:
 
-otpEndpoint: check that router configuration is aligned with already started instance of otp.
+**otpEndpoint**: check that router configuration is aligned with already started instance of otp.
 ```
 otpEndpoint: http://127.0.0.1:7575/otp/routers/
 ```
-router: make sure router name matches with the started instance $OTP_HOME/<router>.
+**router**: make sure router name matches with the started instance $OTP_HOME/<router>.
   	 
-GoogleAPIKey: create google API Key for Google Map API, following the instructions provided here
+**GoogleAPIKey**: create google API Key for Google Map API, following the instructions provided here
 ```
 https://maps.googleapis.com/maps/api/place/nearbysearch/json
 ```
 replace the value of property key 'googleAPIKey'.
 
-PublicTransport: list all the transport agenices using in the creation of graph. Open the agency.txt files in the zip file and create an entry per agency specifying agencyName as key (trentoUrban)
-and agencyId and type of transit as properties.
+**PublicTransport**: list all the transport agenices used in the creation of routing graph(Graph.obj). Read the 'agencyId' from the agency.txt file for each transit feed(.zip). Create an entry per agency specifying agencyName as key (trentoUrban) and agencyId and type of transit as properties.
 
 
 ### 2.2.2 GTFS files.
 GTFS configuration is distributed at agency level. For each agency it is required to provide following files.
-The gtfs zip files mut be present inside $OTP_HOME/<router>/gtfs folder. At build/run time the the gtfs files are extranced inside 'schedule' folder and will
-be manipulated at build/run time.
+The gtfs zip files must also be present inside $OTP_HOME/<router>/gtfs folder. At run time the smartplanner engine reads the gtfs files from this folder and extract them inside 'schedule' folder for further manipulations.
 
 ## 2.4 Launch
 
-Copy the following set of commands and create script files for LINUX(start-smartplanner.sh) and WINDOWS(start-smartplanner.bat) respectively inside to '$OTP_HOME/bin' directory. Please make sure that 'ROUTERS' variable is updated as per one's routing context.
+Copy the following set of commands and create script files for LINUX(start-smartplanner.sh) and WINDOWS(start-smartplanner.bat) for your operating system respectively inside to '$OTP_HOME/bin' directory. Please make sure that 'ROUTERS' variable is updated as per one's routing context.
 
 ```
 WINDOWS
@@ -296,4 +294,4 @@ http://localhost:7676/smart-planner/swagger-ui.html
 ```
 The swagger api console list APIs for different areas/apects of mobility. The instructions to configure different aspects of mobility are provided in the corresponding sections.
 [[images/swagger-console.png]]
-At the moment, you can invoke APIs for planning and transit aspects as shown above.
+For the sake of this tutorial, you can invoke APIs for planning and transit aspects only as shown above.
