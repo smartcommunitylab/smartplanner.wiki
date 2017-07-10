@@ -249,7 +249,7 @@ GoogleAPIKey: create google API Key for Google Map API, following the instructio
 https://maps.googleapis.com/maps/api/place/nearbysearch/json
 ```
 replace the value of property key 'googleAPIKey'.
-```
+
 PublicTransport: list all the transport agenices using in the creation of graph. Open the agency.txt files in the zip file and create an entry per agency specifying agencyName as key (trentoUrban)
 and agencyId and type of transit as properties.
 
