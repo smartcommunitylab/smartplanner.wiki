@@ -66,7 +66,7 @@ You'll also need OpenStreetMap data to build a road network for walking, cycling
 
 Download OSM PBF data for the same geographic region as your GTFS feed and put it inside the <router> folder along with GTFS.
 		
-1.3.2 Configuration
+### 1.3.2 Configuration
 Each router within that instance is configured using two other JSON files placed alongside the input files (OSM, GTFS, elevation data etc.) in the router's directory. These router-level config files are named build-config.json and router-config.json. Each configuration option within each of these files is optional, as are all three of the files themselves. If any option or an entire file is missing, reasonable defaults will be applied.
 		
 #### 1.3.2.1 Graph build configuration
