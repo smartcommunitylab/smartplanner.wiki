@@ -1,7 +1,7 @@
-In this page we explain the tutorial to add meta data to raster image for a region(trentino) using open source Quantum GIS tool.
+In this page we explain the tutorial to add meta data to raster image for Trentino region, Italy using open source Quantum GIS tool. You can follow this tutorial to create raster image for your area of interest. The raster image can then be utilized during the routing graph building phase of OpenTripPlanner. OpenTripPlanner(OTP) can load elevation data in GeoTIFF format and use it to help suggest bike routes plans with fewer hills.
 
 # Working with Elevation Data
-Elevation data is useful for many GIS Analysis and it is often used in maps. OpenTripPlanner(OTP) can load elevation data in GeoTIFF format and use it to help create bike routes with fewer hills. QGIS has good terrain processing capabilities built-in. In this tutorial, we will work through the steps to generate various products from elevation data such as contours, hillshade etc.
+Elevation data is useful for many GIS Analysis and it is often used in maps. QGIS has good terrain processing capabilities built-in. In this tutorial, we will work through the steps to generate various products from elevation data such as contours, hillshade etc.
 
 # Overview of the task
 The task is to create contours and hillshade map for area around Trentino region Italy.
