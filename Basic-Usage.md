@@ -65,9 +65,9 @@ Routing graph is a graphical representation of network of paths and given the in
 
 - transit data from GTFS
 
-- street data from OpenStreetMap or shapefiles (For more information about how to download/edit osm data for your region and use it during routing graph build phase see `here`<https://github.com/smartcommunitylab/smartplanner/wiki/OSM-Managment>).
+- street data from OpenStreetMap or shapefiles (For more information about how to download/edit osm data for your region and use it during routing graph build phase see <a href="https://github.com/smartcommunitylab/smartplanner/wiki/OSM-Managment" target="_blank">here</a>.
 
-- **(Optional)** elevation data from the National Elevation Dataset or Geographical model (For more information about how to generate elevation data for your region and use it during routing graph build phase see `here`<https://github.com/smartcommunitylab/smartplanner/wiki/Elevation-Data-Management">)
+- **(Optional)** elevation data from the National Elevation Dataset or Geographical model (For more information about how to generate elevation data for your region and use it during routing graph build phase see <a href=https://github.com/smartcommunitylab/smartplanner/wiki/Elevation-Data-Management" target="_blank">here</a>
 
 Each data source has its own configuration options.
 
