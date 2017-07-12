@@ -63,11 +63,11 @@ In case one has downloaded the pre-build jars, simply unzip the distribution fil
 
 Routing graph is a graphical representation of network of paths and given the input constraints invoke routing algorithm to find the best path. The OTP uses data from many sources:
 
-- transit data from GTFS
+- Transit data from GTFS
 
-- street data from OpenStreetMap or shapefiles (For more information about how to download/edit osm data for your region and use it during routing graph build phase see <a href="https://github.com/smartcommunitylab/smartplanner/wiki/OSM-Managment" target="_blank">here</a>.
+- Street data from OpenStreetMap or shapefiles (For more information about how to download/edit osm data for your region and use it during routing graph build phase see <a href="https://github.com/smartcommunitylab/smartplanner/wiki/OSM-Managment" target="_blank">here</a>.
 
-- **(Optional)** elevation data from the National Elevation Dataset or Geographical model (For more information about how to generate elevation data for your region and use it during routing graph build phase see <a href="https://github.com/smartcommunitylab/smartplanner/wiki/Elevation-Data-Management" target="_blank">here</a>
+- **(Optional)** Elevation data from the National Elevation Dataset or Geographical model (For more information about how to generate elevation data for your region and use it during routing graph build phase see <a href="https://github.com/smartcommunitylab/smartplanner/wiki/Elevation-Data-Management" target="_blank">here</a>
 
 Each data source has its own configuration options.
 
