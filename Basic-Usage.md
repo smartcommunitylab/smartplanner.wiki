@@ -71,17 +71,53 @@ Routing graph is a graphical representation of network of paths and given the in
 
 Each data source has its own configuration options.
 
-For each router, it is required to provide the routing graph (Graph.obj) file inside router folder for e.g. ${OTP_HOME}/<router> as shown below
+For each router, it is required to have the routing graph (Graph.obj) file inside router folder for e.g. ${OTP_HOME}/<router> as shown below
 ```
 smartplanner-engine
  |- trentino
  |  `-Graph.obj
  `- lib
 ```		
+In the next section(Build Graph) you will see how the routing graph(Graph.obj) will get generated inside to the {router} directory.
 
 ### 1.3.1 Data sources
-First you'll need GTFS data to build a transit network. Transport agencies throughout the world provide GTFS schedules to the public. Copy the GTFS files of your region inside to the $OTP_HOME/<router> directory. The file's name must end in .zip for OTP to detect it.
+First you'll need GTFS data to build a transit network. Transport agencies throughout the world provide GTFS schedules to the public. Copy the GTFS files of your region inside to the $OTP_HOME/{router} directory. The file's name must end in .zip for OTP to detect it. It is suggested for clarity purpose to save the file with the following name convention {agencyName}.zip.
 
+```
+smartplanner-engine
+ |- trentino
+ |  |-12.zip
+ |  |-16.zip
+ |  |-17.zip
+ |  |-attg-euskotren_bus.zip
+ |  |-attg-lurraldebus_areizaga.zip
+ |  |-attg-lurraldebus_arrasate.zip
+ |  |-attg-lurraldebus_auif_urb.zip
+ |  |-attg-lurraldebus_eibar.zip
+ |  |-attg-lurraldebus_garayar.zip
+ |  |-attg-lurraldebus_gipuzkoana.zip
+ |  |-attg-lurraldebus_goierrialdea.zip
+ |  |-attg-lurraldebus_hernani.zip
+ |  |-attg-lurraldebus_oiartzun.zip
+ |  |-attg-lurraldebus_pesa.zip
+ |  |-attg-lurraldebus_renteria.zip
+ |  |-attg-lurraldebus_tolosaldea.zip
+ |  |-attg-lurraldebus_tsst.zip
+ |  |-attg-lurraldebus_zarautz.zip
+ |  |-bilbobus.zip
+ |  |-bizkaibus.zip
+ |  |-euskotren.zip
+ |  |-funicularartxanda.zip
+ |  |-la_burundesa.zip
+ |  |-la_union.zip
+ |  |-metrobilbao.zip
+ |  |-renfe.zip
+ |  |-renfe_cercanias.zip
+ |  |-transbordador_vizcaya.zip
+ |  `-tuvisa.zip
+ |- lib
+ |  `-otp.jar
+```	
 **(Important)** Please validate the GTFS file to make sure it meets all the requirements of GTFS specification using the feed validator tool.
 ```
 https://github.com/google/transitfeed/wiki/FeedValidator
@@ -212,7 +248,7 @@ smartplanner-engine
 
 ## 2.3 Configuration.
 
-### 2.2.1 YAML Configuration.
+### 2.3.1 YAML Configuration.
 
 Create a config folder inside $OTP_HOME/router and then create a YAML configuration file inside it as show below:
 ```
@@ -253,7 +289,7 @@ replace the value of property key 'googleAPIKey'.
 **PublicTransport**: list all the transport agenices used in the creation of routing graph(Graph.obj). Read the 'agencyId' from the agency.txt file for each transit feed(.zip). Create an entry per agency specifying agencyName as key (trentoUrban) and agencyId and type of transit as properties.
 
 
-### 2.2.2 GTFS files.
+### 2.3.2 GTFS files.
 GTFS configuration is distributed at agency level. For each agency it is required to provide following files.
 The gtfs zip files must also be present inside $OTP_HOME/<router>/gtfs folder. At run time the smartplanner engine reads the gtfs files from this folder and extract them inside 'schedule' folder for further manipulations.
 
