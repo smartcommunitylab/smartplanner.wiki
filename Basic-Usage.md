@@ -97,6 +97,7 @@ smartplanner-engine
 **(Important)** 
 - Please make sure that GTFS file must specify a unique agency identifier 'AgencyId' in the agency.txt file, which must not conflict with other gtfs 'agencyId' in the same routing context.
 - As stated before the name of gtfs file must obey the name convention {agencyid}.zip, where agencyId is the one specified in agency.txt file.
+- Please make sure that routes.txt file must have 'agencyId' field.
 - Please validate the GTFS file to make sure it meets all the requirements of GTFS specification using the feed validator tool.
 ```
 https://github.com/google/transitfeed/wiki/FeedValidator
