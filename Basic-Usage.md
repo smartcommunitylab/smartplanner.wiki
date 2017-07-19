@@ -81,7 +81,7 @@ smartplanner-engine
 In the next section(Build Graph) you will see how the routing graph(Graph.obj) will get generated inside to the {router} directory.
 
 ### 1.3.1 Data sources
-First you'll need GTFS data to build a transit network. Transport agencies throughout the world provide GTFS schedules to the public. Copy the GTFS files of your region inside to the $OTP_HOME/{router} directory. The file's name must end in .zip for OTP to detect it. It is suggested for clarity purpose to save the file with the following name convention {agencyName}.zip.
+First you'll need GTFS data to build a transit network. Transport agencies throughout the world provide GTFS schedules to the public. Copy the GTFS files of your region inside to the $OTP_HOME/{router} directory. The file's name must end in .zip for OTP to detect it. It is required to save the file with the following name convention {agencyId}.zip.
 
 ```
 smartplanner-engine
@@ -89,37 +89,14 @@ smartplanner-engine
  |  |-12.zip
  |  |-16.zip
  |  |-17.zip
- |  |-attg-euskotren_bus.zip
- |  |-attg-lurraldebus_areizaga.zip
- |  |-attg-lurraldebus_arrasate.zip
- |  |-attg-lurraldebus_auif_urb.zip
- |  |-attg-lurraldebus_eibar.zip
- |  |-attg-lurraldebus_garayar.zip
- |  |-attg-lurraldebus_gipuzkoana.zip
- |  |-attg-lurraldebus_goierrialdea.zip
- |  |-attg-lurraldebus_hernani.zip
- |  |-attg-lurraldebus_oiartzun.zip
- |  |-attg-lurraldebus_pesa.zip
- |  |-attg-lurraldebus_renteria.zip
- |  |-attg-lurraldebus_tolosaldea.zip
- |  |-attg-lurraldebus_tsst.zip
- |  |-attg-lurraldebus_zarautz.zip
- |  |-bilbobus.zip
- |  |-bizkaibus.zip
- |  |-euskotren.zip
- |  |-funicularartxanda.zip
- |  |-la_burundesa.zip
- |  |-la_union.zip
- |  |-metrobilbao.zip
- |  |-renfe.zip
- |  |-renfe_cercanias.zip
- |  |-transbordador_vizcaya.zip
- |  `-tuvisa.zip
+ |  |-32.zip
+ |  `-16.zip
  |- lib
  |  `-otp.jar
 ```	
 **(Important)** 
 - Please make sure that GTFS file must specify a unique agency identifier 'AgencyId' in the agency.txt file, which must not conflict with other agencyId in the same routing context.
+- As stated before the name of gtfs file must obey the name convention {agencyid}.zip, where agencyId is the one specified in agency.txt file.
 - Please validate the GTFS file to make sure it meets all the requirements of GTFS specification using the feed validator tool.
 ```
 https://github.com/google/transitfeed/wiki/FeedValidator
@@ -277,7 +254,7 @@ publicTransport:
     agencyId: 17
     type: bus
   bilbobus:
-    agencyId: 27
+    agencyId: 27BB
     type: bus
   bizkaibus:
     agencyId: 200
