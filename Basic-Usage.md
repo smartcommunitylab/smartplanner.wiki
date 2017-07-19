@@ -286,7 +286,34 @@ replace the value of property key 'googleAPIKey'.
 ### 2.3.2 GTFS files.
 GTFS configuration is distributed at agency level. For each agency it is required to provide following files.
 The gtfs zip files must also be present inside $OTP_HOME/<router>/gtfs folder. At run time the smartplanner engine reads the gtfs files from this folder and extract them inside 'schedule' folder for further manipulations.
-
+```
+smartplanner-engine
+ |- basque
+ |  |-12.zip
+ |  |-16.zip
+ |  |-17.zip
+ |  |-32.zip
+ |  |-16.zip
+ |  |- Graph.obj
+ |  |- *osmfiles*
+ |  |- router-config.json
+ |  `- build-config.json
+ |  |
+ |  |-gtfs
+ |  | |-12.zip
+ |  | |-16.zip
+ |  | |-17.zip
+ |  | |-32.zip
+ |  | `-16.zip
+ |  |
+ |  `-config
+ |    `-basque.yml
+ |  
+ |- lib
+ |  |-otp.jar
+ |  |-dependency-jar\
+ |  `-smart-planner.jar
+```	
 ## 2.4 Launch
 - Start MongoDB (if not started already)
 - Start OTP instance for the routing context(if not started already) following the guidelines of section 1.4
