@@ -273,7 +273,7 @@ publicTransport:
   bilbobus:
     agencyId: 27
     type: bus
-  bizkaibus
+  bizkaibus:
     agencyId: 200
     type: bus
 ```
