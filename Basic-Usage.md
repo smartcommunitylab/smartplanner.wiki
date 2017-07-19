@@ -270,6 +270,12 @@ publicTransport:
   extraUrban:
     agencyId: 17
     type: bus
+  bilbobus:
+    agencyId: 27
+    type: bus
+  bizkaibus
+    agencyId: 200
+    type: bus
 ```
 
 ### Note:
@@ -289,7 +295,7 @@ https://maps.googleapis.com/maps/api/place/nearbysearch/json
 ```
 replace the value of property key 'googleAPIKey'.
 
-**PublicTransport**: list all the transport agenices used in the creation of routing graph(Graph.obj). Read the 'agencyId' from the agency.txt file for each transit feed(.zip). Create an entry per agency specifying agencyName as key (trentoUrban) and agencyId and type of transit as properties.
+**PublicTransport**: list all the transport agenices used in the creation of routing graph(Graph.obj). Read the 'agencyId' from the agency.txt file for each transit feed(.zip). Create an entry per gtfs zip file specifying agencyName as key (trentoUrban) and agencyId and type of transit as properties.
 
 
 ### 2.3.2 GTFS files.
