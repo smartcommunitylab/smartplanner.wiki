@@ -273,6 +273,9 @@ publicTransport:
 ```
 
 ### Note:
+**agencyId**: make sure that the agencyId matches with the one in the gtfs zip file (agency.txt).
+
+**type**: type can be (bus,train etc) depending upon the route type value inside the gtfs zip file (routes.txt).
 
 **otpEndpoint**: check that router configuration is aligned with already started instance of otp.
 ```
