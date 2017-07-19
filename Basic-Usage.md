@@ -118,7 +118,9 @@ smartplanner-engine
  |- lib
  |  `-otp.jar
 ```	
-**(Important)** Please validate the GTFS file to make sure it meets all the requirements of GTFS specification using the feed validator tool.
+**(Important)** 
+- Please make sure that GTFS file must specify a unique agency identifier 'AgencyId' in the agency.txt file, which must not conflict with other agencyId in the same routing context.
+- Please validate the GTFS file to make sure it meets all the requirements of GTFS specification using the feed validator tool.
 ```
 https://github.com/google/transitfeed/wiki/FeedValidator
 ```
