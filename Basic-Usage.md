@@ -311,8 +311,9 @@ GTFS configuration is distributed at agency level. For each agency it is require
 The gtfs zip files must also be present inside $OTP_HOME/<router>/gtfs folder. At run time the smartplanner engine reads the gtfs files from this folder and extract them inside 'schedule' folder for further manipulations.
 
 ## 2.4 Launch
-
-Copy the following set of commands and create script files for LINUX(start-smartplanner.sh) and WINDOWS(start-smartplanner.bat) for your operating system respectively inside to '$OTP_HOME/bin' directory. Please make sure that 'ROUTERS' variable is updated as per one's routing context.
+- Start MongoDB (if not started already)
+- Start OTP instance for the routing context(if not started already) following the guidelines of section 1.4
+- Copy the following set of commands and create script files for LINUX(start-smartplanner.sh) and WINDOWS(start-smartplanner.bat) for your operating system respectively inside to '$OTP_HOME/bin' directory. Please make sure that 'ROUTERS' variable is updated as per one's routing context.
 
 ```
 WINDOWS
@@ -343,7 +344,7 @@ Launch the script for your operating system from $OTP_HOME folder:
 ```
 
 **Important**
-- Please make sure that OTP instance is up and running for the same routing context before launching the smartplanner engine.
+- Please make sure that mongodb is up and OTP instance is running for the same routing context before launching the smartplanner engine.
 
 # 3 Swagger API
 
