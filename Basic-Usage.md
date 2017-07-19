@@ -192,6 +192,10 @@ You should be presented with a web client that will interact with your local Ope
 [[images/web.png]]
 
 # 2 Setup SmartPlanner
+
+## Requirements. 
+- Java Development Kit (>=7)
+- Mongodb (version v3.5.6)
 ## 2.1 Building from Source.
 Switch to ${OTP_HOME} directory created in the earlier section and clone the project sources:
 ```
