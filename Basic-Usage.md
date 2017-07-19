@@ -93,7 +93,7 @@ Each router within that instance is configured using two other JSON files placed
 		
 #### 1.3.2.1 Graph build configuration
 		
-Create build.config file inside to the ${OTP_HOME}/<router> folder. The OTP during the graph building phase reads this configuration file to ovveride default router build configuration.
+Create build.config file inside to the ${OTP_HOME}/{router}  folder. The OTP during the graph building phase reads this configuration file to ovveride default router build configuration.
 ```		
 {
  transit:true,
@@ -113,7 +113,7 @@ Create build.config file inside to the ${OTP_HOME}/<router> folder. The OTP duri
 **stationTransfers**: allows tranferring within stations. During the graph build, OTP create preferential connections between each pair of stops in the same station to favor in-station transfers:
 				
 #### 1.3.2.2 Runtime routing configuration
-This section covers all options that can be set for each router using the router-config.json file. These options can be applied by the OTP server without rebuilding the graph. Create router.config file inside to the ${OTP_HOME}/<router> folder. The OTP during the launch phase read this configuration file to override default routing configuration.
+This section covers all options that can be set for each router using the router-config.json file. These options can be applied by the OTP server without rebuilding the graph. Create router.config file inside to the ${OTP_HOME}/{router} folder. The OTP during the launch phase read this configuration file to override default routing configuration.
 ```		
 {
  routingDefaults: {
