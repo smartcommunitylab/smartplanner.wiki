@@ -338,6 +338,9 @@ Launch the script for your operating system from $OTP_HOME folder:
 ..\smartplaner-engine>sh bin\start-smartplanner.bat (WINDOWS)
 ```
 
+**Important**
+- Please make sure that OTP instance is up and running for the same routing context before launching the smartplanner engine.
+
 # 3 Swagger API
 
 The SmartPlannerEngine exposes Swagger API interface which is accessible from here:
