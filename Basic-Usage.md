@@ -278,6 +278,8 @@ publicTransport:
     type: bus
 ```
 
+Save the file as {router}.yml for e.g. trentino.yml, basque.yml as per ones routing context.
+
 ### Note:
 **agencyId**: make sure that the agencyId matches with the one in the gtfs zip file (agency.txt).
 
