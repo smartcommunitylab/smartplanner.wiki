@@ -213,7 +213,7 @@ https://github.com/smartcommunitylab/smartplanner/releases/download/binary/smart
 https://github.com/smartcommunitylab/smartplanner/releases/download/binary/dependency-jars.zip
 ```
 Copy the smart-planner.jar file inside to '${OTP_HOME}/lib' folder. Unzip the dependenpy-jars.zip inside to the '${OTP_HOME}/lib' folder.
-In case of source build, copy from 'target' directory 'smart-planner.jar' file and the 'dependency-jar' directory inside to the '${OTP_HOME}/lib'.
+In case of source build, copy from 'target' directory 'smart-planner.jar' file and the 'dependency-jars' directory inside to the '${OTP_HOME}/lib'.
 
 Now the folder structure should look like the following
 ```	
@@ -226,7 +226,7 @@ smartplanner-engine
  |      `- build-config.json
  `- lib
 	|-otp.jar
-	|-dependency-jar\
+	|-dependency-jars\
 	`-smart-planner.jar
 ```
 
@@ -312,7 +312,7 @@ smartplanner-engine
  |  
  |- lib
  |  |-otp.jar
- |  |-dependency-jar\
+ |  |-dependency-jars\
  |  `-smart-planner.jar
 ```	
 ## 2.4 Launch
